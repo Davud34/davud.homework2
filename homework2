@@ -1,0 +1,67 @@
+from abc import ABC, abstractmethod
+
+
+class Vehicle(ABC):
+    def __init__(self, color, capacity):
+        self.color = color
+        self.capacity = capacity
+
+    @abstractmethod
+    def get_fare(self, km):
+        pass
+
+    def info(self):
+        print(f"Color: {self.color}, Capacity: {self.capacity}")
+
+
+
+class Bus(Vehicle):
+    def get_fare(self, km):
+        return km * 0.5   # ucuz
+
+
+class Taxi(Vehicle):
+    def get_fare(self, km):
+        return km * 1.5   # bahalı
+
+
+class Bike(Vehicle):
+    def get_fare(self, km):
+        return km * 0.3   # ən ucuz
+
+
+class Truck(Vehicle):
+    def __init__(self, color, capacity, load_capacity):
+        super().__init__(color, capacity)
+        self.load_capacity = load_capacity
+
+    def get_fare(self, km):
+        return km * 2.0   # ən bahalı
+
+    def info(self):
+        print(f"Color: {self.color}, Capacity: {self.capacity}, Load: {self.load_capacity}")
+
+
+
+bus = Bus("red", 40)
+taxi = Taxi("black", 4)
+bike = Bike("blue", 1)
+truck = Truck("white", 2, 1000)
+
+vehicles = [bus, taxi, bike, truck]
+
+
+
+def cheap_vehicles(km):
+    cheapest = vehicles[0]
+    for v in vehicles:
+        if v.get_fare(km) < cheapest.get_fare(km):
+            cheapest = v
+
+    print("Ən ucuz vehicle:")
+    cheapest.info()
+    print("Qiymət:", cheapest.get_fare(km))
+
+
+
+cheap_vehicles(10)
